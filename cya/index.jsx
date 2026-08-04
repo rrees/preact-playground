@@ -1,30 +1,6 @@
-
-const { Component, h, render } = window.preact;
+import { Component, render } from 'preact';
 
 class App extends Component {
-
-	render(props, state) {
-		const component = this;
-		console.log(state);
-
-		function renderActions(state) {
-			if(state.currentEntry.actions.length === 0) {
-				return h('p', {}, "Your story has ended");
-			}
-
-			return state.currentEntry.actions.map((action) => h('p', {}, h('a', {onclick: (e) => component.setState({currentEntry: component.entries[action.nextEntry]})}, action.description)));
-		}
-
-		return (
-			h('div', {id: 'app'},
-				h('h1', null, state.adventureName),
-				h('h2', null, state.currentEntry.name),
-				h('p', null, state.currentEntry.description),
-				renderActions(state)
-			)
-		);
-	}
-
 	constructor(props) {
 		super(props);
 
@@ -60,12 +36,37 @@ class App extends Component {
 			}
 		};
 
-
 		this.state = {
 			adventureName: "The Haunted House",
 			currentEntry: this.entries[1]
 		};
 	}
+
+	render() {
+		const { state } = this;
+		const actions = state.currentEntry.actions;
+
+		return (
+			<div id="app">
+				<h1>{state.adventureName}</h1>
+				<h2>{state.currentEntry.name}</h2>
+				<p>{state.currentEntry.description}</p>
+				{actions.length === 0
+					? <p>Your story has ended</p>
+					: actions.map((action) => (
+						<p>
+							<a href="#" onClick={(e) => {
+								e.preventDefault();
+								this.setState({ currentEntry: this.entries[action.nextEntry] });
+							}}>
+								{action.description}
+							</a>
+						</p>
+					))
+				}
+			</div>
+		);
+	}
 }
 
-render(h(App), document.body);
+render(<App />, document.getElementById('app'));

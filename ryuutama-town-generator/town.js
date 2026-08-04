@@ -55,7 +55,7 @@ function generate() {
 		(state) => selectOne('Threat', data.threats, state),
 	];
 
-	return Array.reduce(generators,(acc, f) => f(acc), {})
+	return generators.reduce((acc, f) => f(acc), {})
 }
 
 export {
