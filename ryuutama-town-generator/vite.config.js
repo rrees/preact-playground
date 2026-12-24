@@ -1,6 +1,20 @@
 import { defineConfig } from 'vite';
-import preact from '@preact/preset-vite';
 
 export default defineConfig({
-	plugins: [preact()],
+	oxc: {
+		jsx: {
+			runtime: 'automatic',
+			importSource: 'preact',
+		},
+	},
+	optimizeDeps: {
+		rolldownOptions: {
+			transform: {
+				jsx: {
+					runtime: 'automatic',
+					importSource: 'preact',
+				},
+			},
+		},
+	},
 });
